@@ -23,7 +23,7 @@
 
 #ifdef ROS_FOUND
 
-#include <common/interface/sensor/lidar_points_interface.h>
+#include <common/lidar_points_interface.h>
 #include <msg/ros_msg_translator.h>
 #include <ros/ros.h>
 #include <ros/publisher.h>
@@ -40,19 +40,16 @@ namespace robosense
       LidarPointsRosAdapter() = default;
       ~LidarPointsRosAdapter() { stop(); }
 
-      ErrCode init(const YAML::Node &config);
-      inline ErrCode start()
+      void init(const YAML::Node &config);
+      inline void start()
       {
-        return ErrCode_Success;
+        return;
       }
-      inline ErrCode stop()
+      inline void stop()
       {
-        return ErrCode_Success;
+        return;
       }
       void regRecvCallback(const std::function<void(const LidarPointsMsg &)> callBack);
-      inline void regExceptionCallback(const std::function<void(const ErrCode &)> excallBack)
-      {
-      }
       void send(const LidarPointsMsg &msg);
 
     private:
