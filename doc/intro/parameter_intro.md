@@ -38,30 +38,27 @@ common:
 
    - true -- The lidar packets will be sent to ROS or ROS2. 
 
-   - false -- Do nothing.
+   
 
-   *Since the ROS packet message type is robosense self-defined type, you can't directly echo the topic through ROS. Mostly the packets are only used to record offline bag because the size is much smaller than point cloud.*
+*Since the ROS packet message type is robosense self-defined type, you can't directly echo the topic through ROS. Mostly the packets are only used to record offline bag because the size is much smaller than point cloud.*
 
 - send_point_cloud_ros
 
    - true -- The lidar point cloud will be sent to ROS or ROS2. 
    
-   - false -- Do nothing.
    
    *The ROS point cloud type is the ROS official defined type -- sensor_msgs/PointCloud2, which means the point cloud can be visualized on ROS-Rviz directly. Also you can record the point cloud to rosbag but its size may be very large, that's why we suggest to  record packets.*
-
+   
 - send_packet_proto
 
-   - true -- The lidar packets will be sent out as protobuf message through ethernet by UDP protocal. 
+   - true -- The lidar packets will be sent out as protobuf message through ethernet by UDP protocal.
    
-   - false -- Do nothing
-
 - send_point_cloud_proto
 
    - true -- The lidar point cloud will be sent out as protobuf message through ethernet in UDP protocal. 
-   - false -- Do nothing
+   
 
-   *We suggest sending packets through ethernet by protobuf rather than point cloud because point cloud size is too larger and it may take up a lot of bandwidth.*
+*We suggest sending packets through ethernet by protobuf rather than point cloud because point cloud size is too larger and it may take up a lot of bandwidth.*
 
 - pcap_path
 
@@ -69,7 +66,7 @@ common:
 
 
 
-## 2 LiDAR
+## 2 lidar
 
 This part need to be adjust according to different LiDAR (in multi-LiDARs case). 
 
@@ -120,7 +117,7 @@ lidar:
 
   The minimum distance and maximum distance of the point cloud. 
 
-- use_lidar_cloud
+- use_lidar_clock
 
   - true -- Use the lidar internal clock as the message timestamp
   - false -- Use the system clock as the message timestamp
